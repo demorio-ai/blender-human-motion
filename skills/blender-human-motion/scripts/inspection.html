@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>人体動作の検査</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f7;color:#1b2c3e;font:15px/1.55 "Yu Gothic UI","Hiragino Sans",Meiryo,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+main{max-width:1160px;margin:auto;padding:22px 24px 48px}
+header,.row,.spread,#views,.buttons{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{padding-bottom:14px;border-bottom:1px solid #d4dce3;justify-content:space-between}
+header b{letter-spacing:.07em}header b:before{content:"";display:inline-block;width:10px;height:10px;background:#087668;border-radius:50%;box-shadow:0 0 0 4px #cae9e1;margin:0 11px 1px 4px}
+h1{font-size:clamp(22px,3vw,32px);line-height:1.35;margin:19px 0 4px;letter-spacing:-.03em}
+h2{font-size:17px;letter-spacing:.02em;margin:0}p{margin:5px 0}span,small,.muted{color:#566778;font-size:14px}strong{font-weight:700}
+#top{margin-bottom:16px}.spread{justify-content:space-between}
+.grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:start}
+section,.box{background:white;border:1px solid #dde4e8;box-shadow:0 2px 5px #31465b06;border-radius:16px;padding:18px;min-width:0}
+section+section,.more{margin-top:14px}
+.stage{padding:0;overflow:hidden}.stage>div{padding:12px 16px}.stage .spread{padding-bottom:6px}
+canvas{display:block;width:100%;height:clamp(265px,40vh,410px);background:linear-gradient(#f9fbfd,#ecf1f5);touch-action:pan-y;cursor:ew-resize}
+button,select{border:1px solid #c7d2db;color:#24374a;background:white;padding:8px 12px;min-height:40px;border-radius:9px;font:inherit;font-weight:600;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #08756c;outline-offset:1px}
+button[aria-pressed=true],#play{background:#1b344b;border-color:#1b344b;color:white}
+button:hover{border-color:#156e6b}
+#frame{font-size:19px}#views button{flex:1;white-space:nowrap}
+input[type=range]{width:100%;margin:0;accent-color:#116f68;min-height:34px;cursor:pointer}
+#angle{padding:6px 16px 0}#slider button:disabled{opacity:.45;cursor:default}#top span{display:block;margin-top:4px}#slider[hidden]{display:none!important}#slider{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 16px 3px}
+#play{min-width:66px}#controls{padding-top:5px}.tag{border-radius:6px;padding:3px 7px;font-weight:bold;font-size:13px;background:#ebf0f4;color:#405972}
+.bad,.old{color:#9a3c13;background:#fff0e4}.new{color:#09645b;background:#e0f3ee}
+#note{border-left:3px solid #dc7639;padding-left:12px;margin:15px 0 12px}
+#note p:first-of-type{font-size:18px;font-weight:650}
+.cue{display:block;text-align:left;border:0;border-radius:0;border-top:1px solid #e3e8ed;font-size:15px;width:100%;padding:11px 9px}
+.cue[aria-pressed=true]{background:#edf6f4;color:#10584f;border-color:#d8e8e5}
+.cue small{display:block;font-weight:400;margin-top:2px}
+#strain .value{display:inline-block;max-width:100%;overflow-wrap:anywhere;margin-right:.8em}
+#strain .cue small{color:#485e72}
+#rows{max-height:304px;overflow:auto;margin-top:12px}
+#listHead{margin-top:20px}
+#grips{margin:0}.hands{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0 5px}
+.hand{padding:8px;border-radius:8px;min-width:0}
+.hand span,.hand small{display:block;color:inherit}.hand small{font-size:13px}
+details{margin-top:8px;padding:10px 0;border-top:1px solid #e2e9ed}
+summary{cursor:pointer;font-weight:650}ul{margin:8px 0;padding-left:22px}li{padding-bottom:4px}
+footer{color:#526274;font-size:14px;padding-top:15px}table{border-collapse:collapse;width:100%}td,th{padding:6px;text-align:right;border-bottom:1px solid #e2e9ed}td:first-child,th:first-child{text-align:left}
+[hidden]{display:none!important}
+@media(max-width:780px){main{padding:12px 12px 30px}.grid{grid-template-columns:100%;gap:12px}h1{margin-top:12px}header{padding-bottom:10px}
+section{padding:14px}.stage>div{padding:10px 12px}#slider{padding:9px 11px 3px;gap:8px}#views,.buttons{gap:5px}
+canvas{height:clamp(225px,34svh,335px)}button,select{padding:8px 10px;min-height:42px}#rows{max-height:255px}
+#top{margin-bottom:12px}#controls{padding-top:5px}.hand{padding:7px}#frame{font-size:17px}}
+</style></head>
+<body><main>
+<header><b>人体動作の検査</b><span>Blender ・ オフライン</span></header>
+<h1 id="headline"></h1>
+<div id="top"></div>
+<div class="grid">
+<div>
+<section class="stage" id="stage">
+<div class="spread"><div class="row"><b id="frame"></b><span id="speed"></span></div><div class="row" id="key"></div></div>
+<canvas id="pose" aria-label="選択時刻で実測した関節位置。左右にドラッグして回転"></canvas>
+<div id="angle" class="spread" hidden></div>
+<div id="slider"><button id="play">再生</button><input id="time" type="range" min="0" value="0" aria-label="表示時刻"><button id="peak">最大へ</button></div>
+<div id="controls">
+<div class="spread"><div class="buttons"><button id="front">正面</button><button id="side">側面</button><button id="focus">手元</button></div><small>横にドラッグで回転</small></div>
+<div id="views" style="margin-top:10px" hidden><button id="src">補正前</button><button id="dst">補正後</button><button id="both">重ねる</button></div>
+</div></section>
+</div>
+<div>
+<section>
+<div class="spread"><h2 id="current"></h2><span class="tag" id="severity"></span></div>
+<div id="note" aria-live="polite"></div>
+<div class="spread" id="listHead"><strong id="number"></strong><select id="take" aria-label="調べる指摘" hidden><option value="0">補正前</option><option value="1">補正後</option></select></div>
+<div id="rows"></div>
+</section>
+</div>
+</div>
+<div id="grips"></div>
+<div id="strain"></div>
+<section class="more">
+<div class="spread"><h2>確認できた範囲</h2><b class="tag" id="scope"></b></div>
+<ul id="warnings"></ul>
+<p>演技の自然さや意図への一致は未判定です。実際のモデルを等速で再生して確認してください。</p>
+<details><summary id="coverage"></summary><ul id="other"></ul><table><thead><tr><th>項目</th><th>測定点</th><th>指摘</th></tr></thead><tbody id="metrics"></tbody></table></details>
+</section>
+<footer id="foot"></footer>
+<noscript>骨格と指摘の表示にはブラウザーでのJavaScript実行が必要です。</noscript>
+</main>
+<script type="application/json" id="measurements">__HM_DATA__</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const {index:I,roles,times,points}=JSON.parse(el("measurements").textContent);
+const {takes,frames:[first,last],fps}=I, compare=takes.length===2, stage=el("pose"),ctx=stage.getContext("2d");
+function make(parent,tag,text,cn=""){
+ const x=document.createElement(tag);x.textContent=text;x.className=cn;parent.appendChild(x);return x
+}
+const fmt=x=>Number(x.toFixed(4)).toString(), frame=t=>"F"+fmt(t), span=(a,b)=>a===b?frame(a):frame(a)+"〜"+fmt(b);
+const press=(id,yes)=>el(id).setAttribute("aria-pressed",yes?"true":"false");
+const active=takes[takes.length-1];
+el("headline").textContent=compare?"補正前後の比較":I.correct?"元の演技を維持":takes[0].missing.length?"検査に未測定あり":takes[0].groups.length?"動作の確認ポイント":"測定範囲に指摘なし";
+const desc=make(el("top"),"p",I.rig+"  /  "+(I.source||"静止姿勢")+"　"+span(first,last)+" ・ "+takes[0].samples+"時点","muted");
+if(compare){
+ make(el("top"),"strong","指摘 "+takes[0].observations+" → "+active.observations+"件　解消 "+I.resolved+" ／ 新規 "+I.introduced);
+ if(I.local_change)make(el("top"),"p",I.local_change);
+ make(el("top"),"p","変更ボーン　"+I.changed.join(" ／ ")+"　保存先のAction　"+I.active,"muted");
+ el("views").hidden=el("take").hidden=false
+}else if(I.correct)make(el("top"),"p",I.reason||"改善を確認できなかったため出力の演技は元のままです。");
+else make(el("top"),"strong","指摘 "+active.observations+"件 ・ "+active.groups.length+"区間　必須不足 "+active.missing.length+"件");
+if(takes[0].warnings.length)make(el("top"),"span",takes[0].warnings[0]);
+el("speed").textContent=fmt(fps)+" fps";
+make(el("key"),"span",compare?"補正前":"注目部位","tag old");
+if(compare)make(el("key"),"span","補正後","tag new");
+el("foot").textContent="指摘は検査項目と測定時刻ごとの件数です。同じ部位で続く指摘は区間にまとめています。骨格図は関節位置と指先の推定点を結んだ図です。手元の拡大は手を追尾します。皮膚の形や握る力は表しません。表示は"+times.length+"時点で一部のコマ間を省きます。座標はワールド基準です。";
+el("time").max=times.length-1;
+el("time").disabled=el("play").disabled=times.length===1;
+el("slider").hidden=times.length===1;
+let view=compare?2:0,take=0,idx=0,yaw=0,zoom=false,current=null,playing=false,anchor=0,token=0;
+const nodes=Object.fromEntries(roles.map((r,i)=>[r,i])), segments=[];
+function path(...keys){
+ let prev;
+ for(const name of keys)if(name in nodes){
+  if(prev)segments.push([prev,name]);prev=name
+ }
+}
+path("hips","spine","chest","neck","head");
+for(const s of [".R",".L"]){
+ path("hips","thigh"+s,"shin"+s,"foot"+s,"toe"+s);
+ path("chest" in nodes?"chest":"spine" in nodes?"spine":"hips","clavicle"+s,"upper_arm"+s,"forearm"+s,"hand"+s);
+ for(const d of ["index","middle","ring","pinky","thumb"])path("hand"+s,d+"1"+s,d+"2"+s,d+"3"+s,d+"4"+s)
+}
+const boxLines=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+const grip0=takes[0].grips.length===1?takes[0].grips[0]:null;
+if(grip0){
+ const zones=grip0.zones;
+ const ok=zones.filter(z=>z.state==="範囲内");
+ if(zones.length===12&&ok.length===2&&ok.every(z=>z.key.startsWith("thumb."))&&zones.filter(z=>z.state==="不足").length===10)
+   make(el("top"),"p","箱の指定面で基準を満たすのは両親指のみです。","tag bad")
+}
+const hasHands=roles.some(r=>r.startsWith("hand."));
+el("focus").disabled=!hasHands;
+let camera={};
+function draw(){
+ const w=stage.clientWidth,h=stage.clientHeight,dpr=Math.min(2,devicePixelRatio||1);
+ if(stage.width!==Math.round(w*dpr)||stage.height!==Math.round(h*dpr)){stage.width=Math.round(w*dpr);stage.height=Math.round(h*dpr)}
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+ const tilt=.12,s=Math.sin(yaw),c=Math.cos(yaw);
+ const project=([x,y,z])=>[c*x+s*y,-z*Math.cos(tilt)+(s*x-c*y)*Math.sin(tilt)];
+ const role=current?.role||"",end=role.slice(-2),hand=/^\.[LR]$/.test(end)?end:("hand.R" in nodes?".R":".L");
+ const inHand=r=>r.endsWith(hand)&&/^(hand|index|middle|ring|pinky|thumb)/.test(r);
+ const grip=!!takes[take].grips.length;
+ const show=r=>!zoom||inHand(r)||grip&&/^(hand|index|middle|ring|pinky|thumb)/.test(r);
+ let limit=[];
+ points.forEach(data=>{
+   const [j,boxes]=data[idx];
+   j.forEach((p,i)=>{if(show(roles[i]))limit.push(project(p))});
+   if(grip)for(const b of boxes)limit.push(...b.map(project))
+ });
+ if(!limit.length)limit=points[0][idx][0].map(project);
+ const xs=limit.map(p=>p[0]),ys=limit.map(p=>p[1]),x0=Math.min(...xs),y0=Math.min(...ys),dx=Math.max(...xs)-x0,dy=Math.max(...ys)-y0;
+ // A common scale for every sample keeps motion from pumping the zoom.
+ const key=[w,h,zoom,hand,grip].join("/");
+ if(camera.key!==key){
+   const bounds=[Infinity,Infinity,Infinity,-Infinity,-Infinity,-Infinity];let extent=1;
+   for(const data of points)for(const [j,boxes] of data){
+     const temp=zoom?[Infinity,Infinity,Infinity,-Infinity,-Infinity,-Infinity]:bounds;
+     function include(v){for(let i=0;i<3;i++){temp[i]=Math.min(temp[i],v[i]);temp[i+3]=Math.max(temp[i+3],v[i])}}
+     j.forEach((p,i)=>{if(show(roles[i]))include(p)});
+     if(grip)for(const b of boxes)b.forEach(include);
+     extent=Math.max(extent,temp[3]-temp[0],temp[4]-temp[1],temp[5]-temp[2])
+   }
+   camera={key,bounds,extent}
+ }
+ const center=zoom?[x0+dx/2,y0+dy/2]:project([0,1,2].map(i=>(camera.bounds[i]+camera.bounds[i+3])/2));
+ const extentX=2*Math.max(Math.abs(center[0]-x0),Math.abs(x0+dx-center[0]));
+ const extentY=2*Math.max(Math.abs(center[1]-y0),Math.abs(y0+dy-center[1]));
+ const scale=Math.min((w-54)/Math.max(extentX,camera.extent*.88),(h-58)/Math.max(extentY,camera.extent));
+ const pos=v=>{let [x,y]=project(v);return [w/2+(x-center[0])*scale,h/2+(y-center[1])*scale]};
+ function line(a,b,col,width){ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.lineCap="round";ctx.strokeStyle=col;ctx.lineWidth=width;ctx.stroke()}
+ function dot(p,col,r){ctx.beginPath();ctx.arc(...p,r,0,Math.PI*2);ctx.fillStyle=col;ctx.fill()}
+ for(let x=w/2%34;x<w;x+=34)line([x,0],[x,h],"#dfe7ee",.65);
+ for(let y=h/2%34;y<h;y+=34)line([0,y],[w,y],"#dfe7ee",.65);
+ const [,boxes]=points[view===1?1:0][idx];
+ for(const b of boxes)for(const [a,d] of boxLines)line(pos(b[a]),pos(b[d]),"#7990a3",1.5);
+ for(const t of (view===2?[0,1]:[view])){
+   const p=points[t][idx][0],col=t?"#007769":"#c3531a";
+   for(const [a,b] of segments){
+     if(!show(b))continue;
+     const finger=/^(index|middle|ring|pinky|thumb)/.test(b),hit=a===role||b===role||role.startsWith("hand.")&&inHand(b);
+     const ink=hit||compare&&view!==2?col:compare&&view===2&&!t?"#cc7959a0":"#43627a";
+     line(pos(p[nodes[a]]),pos(p[nodes[b]]),ink,finger?(zoom?3.6:1.35):(zoom?7:4.7))
+   }
+   p.forEach((v,i)=>{
+     const r=roles[i],hit=r===role,finger=/^(index|middle|ring|pinky|thumb)/.test(r);
+     if(!show(r)||finger&&!zoom&&!hit)return;
+     const pt=pos(v);
+     if(hit)dot(pt,col+"30",14);
+     dot(pt,"#f9fcff",hit?7:finger?3.7:4.4);dot(pt,hit?col:"#304b60",hit?5:finger?2.5:3.2)
+   })
+ }
+ const value=el("angle");
+ const side=hand.slice(-1);
+ value.hidden=!role.startsWith("hand.")||points[0][idx][2][side]===undefined;
+ if(!value.hidden){
+   const axis=current?.component==="wrist_deviation"?1:current?.component==="wrist_twist"?2:0;
+   const label=["曲げ","傾き","ひねり"][axis];
+   value.replaceChildren();make(value,"span",(side==="R"?"右":"左")+"手首の"+label);
+   const row=make(value,"div","","row");
+   points.forEach((data,t)=>make(row,"b",data[idx][2][side][axis].toFixed(1)+"°","tag "+(t?"new":"old")))
+ }
+ el("frame").textContent=frame(times[idx]);el("time").value=idx;
+ press("focus",zoom);press("front",Math.abs(yaw)<.001);press("side",Math.abs(yaw-Math.PI/2)<.001);
+ ["src","dst","both"].forEach((id,n)=>press(id,view===n))
+}
+function stop(){
+ playing=false;el("play").textContent="再生";cancelAnimationFrame(token)
+}
+function seek(t){
+ stop();idx=times.reduce((best,v,i)=>Math.abs(t-v)<Math.abs(t-times[best])?i:best,0);draw()
+}
+function loop(now){
+ if(!playing)return;
+ const t=first+(now-anchor)*fps/1000;
+ while(idx<times.length-1&&times[idx+1]<=t)idx++;
+ draw();
+ if(t>=last)stop();else token=requestAnimationFrame(loop)
+}
+el("play").onclick=()=>{
+ if(playing)return stop();
+ if(idx===times.length-1)idx=0;
+ anchor=performance.now()-(times[idx]-first)*1000/fps;playing=true;el("play").textContent="停止";token=requestAnimationFrame(loop)
+};
+el("time").oninput=()=>{stop();idx=+el("time").value;draw()};
+el("peak").onclick=()=>seek(current?.peak??first);
+el("front").onclick=()=>{yaw=0;draw()};el("side").onclick=()=>{yaw=Math.PI/2;draw()};
+el("focus").onclick=()=>{zoom=!zoom;draw()};
+["src","dst","both"].forEach((id,n)=>el(id).onclick=()=>{view=n;draw()});
+let moving=null;
+stage.onpointerdown=e=>{stage.setPointerCapture(e.pointerId);moving=e.clientX};
+stage.onpointermove=e=>{if(moving!==null){yaw+=(e.clientX-moving)*.011;moving=e.clientX;draw()}};
+stage.onlostpointercapture=()=>{moving=null};
+function choose(i){
+ current=takes[take].groups[i];
+ const note=el("note");note.replaceChildren();
+ el("peak").disabled=!current;
+ [...el("rows").children].forEach((b,k)=>b.setAttribute("aria-pressed",k===i?"true":"false"));
+ const badge=el("severity");
+ if(!current){
+   el("current").textContent="この範囲で指摘なし";badge.hidden=true;note.hidden=true;
+   zoom=!!takes[take].grips.length;seek(first);return
+ }
+ const g=current;
+ el("current").textContent=g.title;
+ badge.textContent=g.severity==="error"?"要確認":"注意";badge.className="tag bad";
+ badge.hidden=note.hidden=false;
+ make(note,"span",span(g.start,g.end)+"  /  最大 "+frame(g.peak)+"　"+g.bone);
+ make(note,"p",g.reading);
+ make(note,"p",g.cause);
+ make(note,"p",g.fix,"muted");
+ if(!times.includes(g.peak))make(note,"p","骨格は最も近い表示時刻です。正確なコマはBlenderで確認してください。","bad");
+ zoom=hasHands&&/^(hand|thumb|index|middle|ring|pinky)/.test(g.role);
+ if(!zoom&&g.code==="mesh_strain")yaw=0;
+ seek(g.peak)
+}
+function refresh(){
+ const t=takes[take],list=el("rows");
+ list.replaceChildren();el("number").textContent="指摘の区間　"+t.groups.length;
+ for(const [i,g] of t.groups.entries()){
+   const b=make(list,"button",g.title,"cue");
+   make(b,"small",span(g.start,g.end)+"　"+g.count+"件　最大 "+frame(g.peak));
+   b.onclick=()=>choose(i)
+ }
+ const gr=el("grips");gr.replaceChildren();
+ for(const q of t.contacts||[]){
+   const section=make(gr,"section","");
+   make(section,"h2",q.title);
+   make(section,"p","上限　距離 "+fmt(q.gap)+" mm ／ ずれ "+fmt(q.slip)+" mm","muted");
+   const table=make(section,"table",""), head=make(table,"tr","");
+   for(const label of ["部位","最大距離","最大ずれ","時点"])make(head,"th",label);
+   const mm=x=>x==null?"未測定":(x>0&&x<.01?"<0.01":Number(x.toFixed(2)))+" mm";
+   for(const z of q.zones){
+     const tr=make(table,"tr","");
+     for(const text of [z.name,mm(z.gap_mm),mm(z.slip_mm),z.measured+" / "+z.requested])make(tr,"td",text);
+   }
+   make(section,"p","時点はずれの実測数 / 比較対象数。値は表示用に丸めています。","muted");
+ }
+ for(const grip of t.grips){
+   const section=make(gr,"section","","more");
+   make(section,"h2","箱を支える手と指　"+span(grip.start,grip.end));
+   make(section,"p",grip.name+"　各部 "+fmt(grip.target)+" mm²以上　面の内外 "+fmt(grip.band)+" mm以内　"+grip.samples+" / "+grip.required+"時点","muted");
+   const hands=make(section,"div","","hands");
+   const order=["palm","thumb","index","middle","ring","pinky"];
+   for(const z of grip.zones.slice().sort((a,b)=>order.indexOf(a.key.split(".")[0])-order.indexOf(b.key.split(".")[0]))){
+     const cell=make(hands,"div","","hand "+(z.state==="範囲内"?"new":"bad"));
+     make(cell,"b",z.label+"　"+z.state);
+     make(cell,"span",z.face+"面　"+(z.minimum===null?"未測定":fmt(z.minimum)+" mm²"));
+     if(z.state==="めり込み")make(cell,"small","内部 "+fmt(z.inside)+" mm²");
+     if(z.at!==null)make(cell,"small","最小 "+frame(z.at)+" ・ 不足 "+z.below+"回")
+   }
+   make(section,"p","各欄は指定した面に近い皮膚の最小投影面積です。握力や実際に支えられる重さは判定していません。","muted")
+ }
+ el("scope").textContent=(compare?(take?"補正後 ・ ":"補正前 ・ "):"")+"必須不足 "+t.missing.length+"件";
+ el("warnings").replaceChildren();for(const w of t.warnings)make(el("warnings"),"li",w);
+ const histories=el("strain");histories.replaceChildren();
+ function chunks(node,value){
+   for(const piece of value.split("　"))make(node,"span",piece,"value");
+ }
+ for(const part of t.strain||[]){
+   const panel=make(histories,"section","","more");
+   make(panel,"h2","辺の伸縮の経過");
+   chunks(make(panel,"p",""),part.title);
+   if(!part.total)continue;
+   const details=make(panel,"details","");
+   make(details,"summary","辺ごとの区間を見る　"+part.rows.length+" / "+part.total);
+   make(details,"p","開始時は検査範囲の先頭です。長さと隣接面積は各区間で最も伸縮した時点を変形前と比較しています。骨格図で同じ時刻を確認できます。","muted");
+   if(part.omitted)make(details,"p","記録上限により "+part.omitted+" 区間は集計のみです。");
+   for(const row of part.rows){
+     const label=span(row.start,row.end)+"　最大 "+frame(row.peak);
+     const button=make(details,"button","","cue");
+     chunks(button,row.label);
+     make(button,"small",label+(times.includes(row.peak)?"":"　骨格図の時刻なし"));
+     button.disabled=!times.includes(row.peak);
+     button.onclick=()=>seek(row.peak);
+   }
+ }
+ el("coverage").textContent="測定の内訳と注意点（未実施 "+t.unmeasured.length+"項目）";
+ el("other").replaceChildren();for(const w of t.other)make(el("other"),"li",w);
+ el("metrics").replaceChildren();
+ for(const m of t.measures){
+   const tr=make(el("metrics"),"tr","");
+   for(const v of [m.name,m.count||"未実施",m.count?m.flagged:"—"])make(tr,"td",v)
+ }
+ choose(0)
+}
+el("take").onchange=()=>{take=+el("take").value;view=take;refresh()};
+window.addEventListener("resize",draw);refresh();
+</script></body></html>

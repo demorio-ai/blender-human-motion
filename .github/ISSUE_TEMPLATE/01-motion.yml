@@ -1,0 +1,40 @@
+name: 不具合・動きの違和感
+description: 導入で止まった、見逃しや誤検出があった、補正で別の箇所が崩れたときに使います。
+title: "[報告] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ここは公開の場です。**作品ファイル、ログ全文、未公開素材、個人情報、API キーは書かないでください。**
+        同じ症状の Issue があれば、そのコメント欄に追記できます。画像は不要です。
+  - type: textarea
+    id: observed
+    attributes:
+      label: どこで何が起きましたか？
+      description: ひと言でも歓迎です。意図した動きとの違いが分かると助かります。
+      placeholder: 歩行の32〜36コマで右足が滑ります。止めたかったのですが、検査では指摘が出ませんでした。
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: どの場面ですか？
+      options:
+        - 導入・起動
+        - 骨格の認識
+        - ポーズ・動作の生成
+        - 検査の見逃し
+        - 検査の誤検出
+        - 補正後の変化
+        - 保存・復元
+        - その他・分からない
+  - type: input
+    id: setup
+    attributes:
+      label: 分かる範囲で利用環境を教えてください
+      placeholder: "Windows / Blender 4.5.17 / 1.0.0-beta.1 / アドオン"
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 再現できる手順があれば教えてください
+      description: 同梱の練習用か自作の人物か、骨の有無、体格、動作や検査条件など。作品名は不要です。

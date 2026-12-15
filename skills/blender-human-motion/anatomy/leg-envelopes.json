@@ -1,0 +1,241 @@
+{
+  "units": "deg",
+  "hip": {
+    "id": "vanArkel2015",
+    "authors": "R.J. van Arkel, A.A. Amis, J.R.T. Jeffers",
+    "url": "https://doi.org/10.1016/j.jbiomech.2015.09.002",
+    "pdf": "https://spiral.imperial.ac.uk/server/api/core/bitstreams/9de85b6e-6b9e-4dac-adae-87f1842c5a56/content",
+    "sha256": "2707befb4eba1e6be1d3b5f241d0ce73c797d0cf7732db1944f1a9237bc3a9d6",
+    "license": "CC BY 4.0",
+    "figures": "Figs 2 and 3. Vector digitization, inverted frontal sign. 5 Nm passive endpoints, not slack. Hip abduction and internal rotation positive.",
+    "method": "Specimen endpoints EXT and FLX positioned at group means (-12 and 112). Fig 2 mean high ABD and ADD locate outer Fig 3 conditions for interpolation. 9 hips for frontal, 8 for axial. Not individual active ROM.",
+    "format": "flexion, [low, high] abduction in neutral rotation, axial rows [abduction, external negative, internal positive]",
+    "grid": [
+      {
+        "flexion": -12,
+        "abduction": [
+          -3.4,
+          23.9
+        ],
+        "axial": [
+          [
+            -3.4,
+            -13.2,
+            28.2
+          ],
+          [
+            0,
+            -15.6,
+            28.6
+          ],
+          [
+            20,
+            -23.1,
+            30.8
+          ],
+          [
+            23.9,
+            -24.5,
+            20.3
+          ]
+        ]
+      },
+      {
+        "flexion": 0,
+        "abduction": [
+          -10.1,
+          29.6
+        ],
+        "axial": [
+          [
+            -10.1,
+            -13.4,
+            30.6
+          ],
+          [
+            0,
+            -24.1,
+            32.1
+          ],
+          [
+            20,
+            -34.7,
+            27.9
+          ],
+          [
+            29.6,
+            -33.6,
+            19.7
+          ]
+        ]
+      },
+      {
+        "flexion": 30,
+        "abduction": [
+          -25.5,
+          40.8
+        ],
+        "axial": [
+          [
+            -25.5,
+            -15.4,
+            30.3
+          ],
+          [
+            -20,
+            -20.3,
+            32.1
+          ],
+          [
+            0,
+            -35.9,
+            35.6
+          ],
+          [
+            20,
+            -43.8,
+            30.4
+          ],
+          [
+            40.8,
+            -48.7,
+            18.3
+          ]
+        ]
+      },
+      {
+        "flexion": 60,
+        "abduction": [
+          -31.5,
+          45.6
+        ],
+        "axial": [
+          [
+            -31.5,
+            -24.3,
+            23.1
+          ],
+          [
+            -20,
+            -31.4,
+            27.9
+          ],
+          [
+            0,
+            -39.4,
+            31.8
+          ],
+          [
+            20,
+            -41.8,
+            30.7
+          ],
+          [
+            45.6,
+            -39.1,
+            17.0
+          ]
+        ]
+      },
+      {
+        "flexion": 90,
+        "abduction": [
+          -26.9,
+          49.4
+        ],
+        "axial": [
+          [
+            -26.9,
+            -37.8,
+            9.7
+          ],
+          [
+            -20,
+            -38.4,
+            14.8
+          ],
+          [
+            0,
+            -43.8,
+            21.0
+          ],
+          [
+            20,
+            -41.6,
+            24.5
+          ],
+          [
+            49.4,
+            -26.4,
+            13.6
+          ]
+        ]
+      },
+      {
+        "flexion": 112,
+        "abduction": [
+          -10.8,
+          45.6
+        ],
+        "axial": [
+          [
+            -10.8,
+            -46.4,
+            2.1
+          ],
+          [
+            0,
+            -47.8,
+            9.5
+          ],
+          [
+            20,
+            -42.7,
+            18.8
+          ],
+          [
+            45.6,
+            -25.4,
+            16.2
+          ]
+        ]
+      }
+    ]
+  },
+  "knee": {
+    "id": "Seiferheld2026",
+    "authors": "B.E. Seiferheld et al.",
+    "url": "https://doi.org/10.3389/fbioe.2026.1741003",
+    "pdf": "https://www.frontiersin.org/journals/bioengineering-and-biotechnology/articles/10.3389/fbioe.2026.1741003/pdf",
+    "sha256": "c6a8d40bdb62df6a9100af6336adf292fbfca2cba8020d7505f0def92680c1b1",
+    "license": "CC BY",
+    "figures": "Fig 2C,D. Chart readings, not raw measurements. Sign reversed on C. Below 100 specimens at 120 degrees.",
+    "method": "Deep flexion only. Separate series of pooled means from 90 to 120 degrees, 10 Nm frontal and 5 Nm axial. The 90 endpoint here is not the Roth measurement. Use as an animation review band, not a correction target across loads.",
+    "format": "[flexion, -external, internal] or [flexion, -varus, valgus]",
+    "axial": [
+      [
+        90,
+        -18.1,
+        17.8
+      ],
+      [
+        120,
+        -20.2,
+        17.8
+      ]
+    ],
+    "frontal": [
+      [
+        90,
+        -7,
+        7.6
+      ],
+      [
+        120,
+        -8,
+        9.3
+      ]
+    ]
+  },
+  "basis": "Flexion, moving frontal axis, long-axis rotation (ISB-inspired; virtual axes, not subject markers). Wu et al. 2002 https://doi.org/10.1016/S0021-9290(01)00222-6"
+}

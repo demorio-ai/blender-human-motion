@@ -1,0 +1,31 @@
+{
+  "units": "degrees",
+  "knee": {
+    "source": "Roth, Howell & Hull (2015), native knees, Table I",
+    "url": "https://hull.bme.ucdavis.edu/files/2017/12/Roth-JD_2015_J-Bone-Joint-Surg-Am_Native-Knee-Laxities-at-0-degrees-45-degrees-and-90-degrees-of-Flexion-and-Their-Relationship-to-the-Goal-of-the-Gap-Balancing-Alignment-Method-of-Total.pdf",
+    "method": "10 intact cadaver knees; 45 N axial compression; +/-3 Nm axial, +/-5 Nm coronal torque. Displacement from the unloaded neutral measured separately at each flexion angle. Magnitudes below are mean and SD, not limits of voluntary movement.",
+    "anchors": [
+      {"flexion": 0,  "internal": [4.6, 1.4],  "external": [4.4, 1.7],  "varus": [0.7, 0.3], "valgus": [0.4, 0.2]},
+      {"flexion": 45, "internal": [14.8, 3.0], "external": [14.4, 2.7], "varus": [2.4, 0.8], "valgus": [1.4, 0.5]},
+      {"flexion": 90, "internal": [14.6, 5.5], "external": [14.5, 3.8], "varus": [3.2, 1.0], "valgus": [1.4, 0.6]}
+    ]
+  },
+  "hip": {
+    "source": "Han et al. (2015), Table 2, total group, left and right measured separately",
+    "url": "https://doi.org/10.1589/jpts.27.441",
+    "method": "151 healthy Japanese adults, predominantly students; hip rotation in prone and sitting, ipsilateral knee flexed 90 degrees, stabilized pelvis. Values are mean and SD of passive endpoints. Flexion coordinates 0 and 90 represent the two test postures in the animation model.",
+    "anchors": {
+      "L": [{"flexion": 0, "internal": [45.8, 10.8], "external": [51.9, 11.4]}, {"flexion": 90, "internal": [41.9, 8.5], "external": [42.8, 8.1]}],
+      "R": [{"flexion": 0, "internal": [47.4, 9.8], "external": [50.6, 10.8]}, {"flexion": 90, "internal": [43.5, 8.0], "external": [42.2, 8.9]}]
+    },
+    "frontal_deg": [-25, 45],
+    "general_rotation_deg": [-60, 40],
+    "frontal_source": "US Department of Veterans Affairs, Joints worksheet, E.1, adduction and abduction in anatomical neutral",
+    "frontal_url": "https://www.benefits.va.gov/PREDISCHARGE/DOCS/disexm34.pdf"
+  },
+  "animation_screen": {
+    "sd_multiplier": 2,
+    "margin_deg": 3,
+    "model": "Directional mean plus two sample SDs, then linear interpolation between study postures, character style and an angular tolerance. This is an authored animation screen. Values are never extrapolated to deep flexion. Individual or active ROM, tissue loads and a population prediction interval cannot be inferred."
+  }
+}

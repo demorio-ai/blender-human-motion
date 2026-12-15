@@ -1,0 +1,10 @@
+The scanned sweatshirt and jeans of the bundled male actor are adapted from
+HSRD-100, HSR0040-Body-037, by Digital Reality Lab (Human Scan Repository).
+Source: https://huggingface.co/datasets/digitalrealitylab/HSRD-100/tree/9cc5e9c138dd310dc88c95c80e5db0a3ecb7971a
+License: Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+Changes for this distribution: removed the original head, hair, hands, boots and held object;
+masked unused texture islands; fitted, weighted and repacked the clothed surface for
+the Quaternius animation rig. The featureless head is original. The articulated hands
+and shoes derive from Microsoft Rocketbox under the bundled MIT license. No endorsement implied.

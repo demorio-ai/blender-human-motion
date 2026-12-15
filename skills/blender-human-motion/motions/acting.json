@@ -1,0 +1,113 @@
+{
+  "base": {
+    "span": 0.95,
+    "tension": 0,
+    "swing": 0,
+    "fold": 0,
+    "pitch": 0,
+    "gaze": 0,
+    "lead": 0,
+    "posture": 1,
+    "nod": 11,
+    "linger": 0.4,
+    "arrival": 0.94,
+    "offer": 0,
+    "bias": 0
+  },
+  "personality": {
+    "きびきび": {
+      "swing": 3,
+      "fold": 4,
+      "pitch": 2.2,
+      "gaze": 0.5,
+      "lead": 0.3
+    },
+    "慎重": {
+      "span": -0.158,
+      "swing": -7,
+      "fold": 11,
+      "pitch": 5,
+      "gaze": 10,
+      "lead": -1,
+      "nod": -3,
+      "arrival": 0.22,
+      "linger": 0.08,
+      "bias": -0.004
+    }
+  },
+  "emotion": {
+    "緊張": {
+      "span": -0.09,
+      "swing": -8,
+      "fold": 13,
+      "pitch": 4,
+      "gaze": 6,
+      "lead": 0.5,
+      "posture": 5,
+      "tension": 1,
+      "nod": 6,
+      "arrival": -0.25,
+      "linger": -0.18,
+      "bias": 0.006
+    },
+    "happy": {
+      "gaze": -4,
+      "swing": 4,
+      "span": 0.025
+    },
+    "sad": {
+      "gaze": 10,
+      "span": -0.11,
+      "pitch": 4,
+      "swing": -6
+    },
+    "calm": {
+      "swing": -2,
+      "span": -0.04,
+      "gaze": 1
+    }
+  },
+  "scene": {
+    "商談": {
+      "span": 0.045,
+      "swing": -2,
+      "fold": 2,
+      "pitch": 1,
+      "gaze": 0,
+      "lead": 1,
+      "nod": 9,
+      "linger": 0.035,
+      "arrival": -0.06
+    },
+    "宮廷": {
+      "span": -0.065,
+      "swing": -7,
+      "fold": 6,
+      "pitch": -1.3,
+      "gaze": -4.5,
+      "lead": -1,
+      "posture": -0.6,
+      "nod": -5,
+      "linger": 0.15,
+      "arrival": 0.16,
+      "offer": 1,
+      "bias": 0.009
+    }
+  },
+  "samples": {
+    "neutral": {},
+    "careful": {
+      "personality": "慎重"
+    },
+    "business": {
+      "scene": "商談"
+    },
+    "court": {
+      "scene": "宮廷"
+    },
+    "tense": {
+      "scene": "商談",
+      "emotion": "緊張"
+    }
+  }
+}

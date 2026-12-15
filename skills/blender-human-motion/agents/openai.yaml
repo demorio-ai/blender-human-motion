@@ -1,0 +1,4 @@
+interface:
+  display_name: "人体動作生成・検証"
+  short_description: "Blenderの人型に骨を作り、体格別に動きを生成。既存の動作も検査・補正し前後を比較"
+  default_prompt: "$blender-human-motion を使い、この .blend の動作を変更せずに検査し、気になるコマと原因候補を骨格の見えるレポートで示してください。"

@@ -1,0 +1,21 @@
+name: 改善の提案
+description: 操作で迷った点、実現したい動き、あると助かる機能を教えてください。
+title: "[提案] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ひと言でも歓迎です。同じ提案があれば、既存の Issue のコメントで利用場面を教えてください。
+        公開されるため、作品ファイル、ログ全文、未公開素材や個人情報は載せないでください。
+  - type: textarea
+    id: idea
+    attributes:
+      label: どんな場面で、何ができると嬉しいですか？
+      placeholder: 指摘を選んだら、そのコマの足元を拡大してほしいです。
+    validations:
+      required: true
+  - type: textarea
+    id: workaround
+    attributes:
+      label: 今のやり方や困った点があれば教えてください
+      description: 操作に迷った場所、確認しづらい部分、よく使う体格や動作など。

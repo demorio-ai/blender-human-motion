@@ -1,0 +1,13 @@
+schema_version = "1.0.0"
+id = "blender_human_motion"
+version = "1.0.0-beta.1"
+name = "Human Motion Studio"
+tagline = "Generate, inspect and repair human motion locally in Blender"
+maintainer = "Human Motion Studio contributors"
+type = "add-on"
+blender_version_min = "4.5.0"
+license = ["SPDX:GPL-3.0-or-later"]
+tags = ["Animation", "Rigging"]
+
+[permissions]
+files = "Load motion data and save blend files and reports"

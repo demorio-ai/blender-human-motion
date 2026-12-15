@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "label": "Mechanical zero of the bundled FK character",
+  "sides": {
+    "L": {
+      "hip": {"rest_flexion": 0, "rest_abduction": 0, "neutral": [[-12, 0], [0, 0], [90, 0], [112, 0]]},
+      "knee": {"rest_flexion": 0, "neutral": [[0, 0, 0], [45, 0, 0], [90, 0, 0], [120, 0, 0]]}
+    },
+    "R": {
+      "hip": {"rest_flexion": 0, "rest_abduction": 0, "neutral": [[-12, 0], [0, 0], [90, 0], [112, 0]]},
+      "knee": {"rest_flexion": 0, "neutral": [[0, 0, 0], [45, 0, 0], [90, 0, 0], [120, 0, 0]]}
+    }
+  }
+}
